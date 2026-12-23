@@ -25,7 +25,7 @@ concurrency:
 jobs:
     build:
         name: Build SCInsta
-        runs-on: macos-15-intel
+        runs-on: macos-latest
         permissions:
             contents: write
 
@@ -118,7 +118,9 @@ jobs:
                 python -m pip install https://github.com/asdfzxcvbn/pyzule-rw/archive/main.zip
                 
                 cd main
-                curl -fsSL --retry 3 -o ipapatch https://github.com/asdfzxcvbn/ipapatch/releases/download/v2.1.3/ipapatch.macos-amd64
+                arch=$(uname -m)
+                if [[ "$arch" == x86_64 ]]; then arch=amd64; fi
+                curl -fsSL --retry 3 -o ipapatch https://github.com/asdfzxcvbn/ipapatch/releases/download/v2.1.3/ipapatch.macos-"${arch}"
                 chmod +x ipapatch
                 export PATH=.:$PATH
                 ls -la
